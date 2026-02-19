@@ -3,6 +3,7 @@
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
@@ -39,6 +40,9 @@
                                         </label>
                                     </subviews>
                                 </tableViewCellContentView>
+                                <connections>
+                                    <segue destination="LL8-oS-rcB" kind="show" identifier="toQuestion" id="vGQ-i3-soA"/>
+                                </connections>
                             </tableViewCell>
                         </prototypes>
                         <connections>
@@ -57,7 +61,7 @@
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="9E0-yi-Lx6" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="330.53435114503816" y="-575.35211267605632"/>
+            <point key="canvasLocation" x="608" y="-598"/>
         </scene>
         <!--iQuiz-->
         <scene sceneID="Yij-2S-gfj">
@@ -77,7 +81,183 @@
             </objects>
             <point key="canvasLocation" x="-596.18320610687022" y="-575.35211267605632"/>
         </scene>
+        <!--QuestionViewController-->
+        <scene sceneID="8zG-cg-ckp">
+            <objects>
+                <viewController title="QuestionViewController" id="LL8-oS-rcB" customClass="QuestionViewController" customModule="iQuiz" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="JmN-CP-Lhe">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="793"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="e3b-kk-Tos">
+                                <rect key="frame" x="159" y="328" width="75" height="137.33333333333337"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="TB2-dp-chG">
+                                        <rect key="frame" x="0.0" y="0.0" width="75" height="34.333333333333336"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="plain" title="Button"/>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="h7Y-L4-P62">
+                                        <rect key="frame" x="0.0" y="34.333333333333314" width="75" height="34.333333333333343"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="plain" title="Button"/>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="N5a-pu-ddp">
+                                        <rect key="frame" x="0.0" y="68.666666666666686" width="75" height="34.333333333333343"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="plain" title="Button"/>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ykc-nU-0SN">
+                                        <rect key="frame" x="0.0" y="103" width="75" height="34.333333333333343"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="plain" title="Button"/>
+                                    </button>
+                                </subviews>
+                            </stackView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="BOh-BF-q1j">
+                                <rect key="frame" x="157.66666666666666" y="658.66666666666663" width="78" height="34.333333333333371"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="filled" title="Submit"/>
+                                <connections>
+                                    <action selector="submitTapped:" destination="LL8-oS-rcB" eventType="touchUpInside" id="FBF-tF-L06"/>
+                                </connections>
+                            </button>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Question" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="yC8-kX-efe">
+                                <rect key="frame" x="162.33333333333334" y="159" width="68.666666666666657" height="20.333333333333343"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="qbf-Rl-L4y"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="e3b-kk-Tos" firstAttribute="centerX" secondItem="JmN-CP-Lhe" secondAttribute="centerX" id="UEx-BW-SsF"/>
+                            <constraint firstItem="yC8-kX-efe" firstAttribute="top" secondItem="qbf-Rl-L4y" secondAttribute="top" constant="100" id="Y09-xQ-GDs"/>
+                            <constraint firstItem="yC8-kX-efe" firstAttribute="centerX" secondItem="JmN-CP-Lhe" secondAttribute="centerX" id="Yz5-CO-H0K"/>
+                            <constraint firstItem="e3b-kk-Tos" firstAttribute="centerY" secondItem="JmN-CP-Lhe" secondAttribute="centerY" id="dgL-7s-nef"/>
+                            <constraint firstItem="BOh-BF-q1j" firstAttribute="centerX" secondItem="JmN-CP-Lhe" secondAttribute="centerX" id="tHd-Cf-320"/>
+                            <constraint firstItem="qbf-Rl-L4y" firstAttribute="bottom" secondItem="BOh-BF-q1j" secondAttribute="bottom" constant="100" id="zQO-y4-jnf"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" id="T2a-AP-n7Y"/>
+                    <connections>
+                        <outlet property="answersStackView" destination="e3b-kk-Tos" id="Id4-qt-PYb"/>
+                        <outlet property="questionLabel" destination="yC8-kX-efe" id="Lnn-Lf-oN7"/>
+                        <outlet property="submitButton" destination="BOh-BF-q1j" id="GWW-xz-qo9"/>
+                        <segue destination="MNE-x2-inw" kind="show" identifier="toAnswer" id="RIN-Gb-qDd"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="KW9-2X-L6y" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1736.6412213740457" y="-619.0140845070423"/>
+        </scene>
+        <!--AnswerViewController-->
+        <scene sceneID="CFw-jt-idA">
+            <objects>
+                <viewController title="AnswerViewController" id="MNE-x2-inw" customClass="AnswerViewController" customModule="iQuiz" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="DWV-gR-hpw">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="783"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Question" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5SR-nV-law">
+                                <rect key="frame" x="162" y="159" width="69" height="21"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Result" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="z7U-Q6-w5a">
+                                <rect key="frame" x="172.66666666666666" y="381" width="48" height="21"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="yuG-8q-iRn">
+                                <rect key="frame" x="166.66666666666666" y="648" width="60" height="35"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="filled" title="Next"/>
+                                <connections>
+                                    <action selector="nextTapped:" destination="MNE-x2-inw" eventType="touchUpInside" id="UsE-hG-ubd"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="sQt-eo-Igg"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="yuG-8q-iRn" firstAttribute="centerX" secondItem="DWV-gR-hpw" secondAttribute="centerX" id="HOS-Oo-W7l"/>
+                            <constraint firstItem="5SR-nV-law" firstAttribute="top" secondItem="sQt-eo-Igg" secondAttribute="top" constant="100" id="Wal-Kw-JmP"/>
+                            <constraint firstItem="sQt-eo-Igg" firstAttribute="bottom" secondItem="yuG-8q-iRn" secondAttribute="bottom" constant="100" id="bYl-ch-0wL"/>
+                            <constraint firstItem="z7U-Q6-w5a" firstAttribute="centerX" secondItem="DWV-gR-hpw" secondAttribute="centerX" id="hcH-Wi-iXo"/>
+                            <constraint firstItem="5SR-nV-law" firstAttribute="centerX" secondItem="DWV-gR-hpw" secondAttribute="centerX" id="tBL-qk-ELf"/>
+                            <constraint firstItem="z7U-Q6-w5a" firstAttribute="centerY" secondItem="DWV-gR-hpw" secondAttribute="centerY" id="xIa-a3-MBv"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" id="kr8-se-n4N"/>
+                    <connections>
+                        <outlet property="questionLabel" destination="5SR-nV-law" id="Xcq-Ht-dSl"/>
+                        <outlet property="resultLabel" destination="z7U-Q6-w5a" id="wne-RH-MSN"/>
+                        <segue destination="Te6-eD-MUr" kind="show" identifier="toFinished" id="rbP-XE-FVg"/>
+                        <segue destination="LL8-oS-rcB" kind="show" identifier="toNextQuestion" id="vMn-ES-5Vh"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="HMi-bb-bN0" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2722.9007633587785" y="-771.12676056338034"/>
+        </scene>
+        <!--FinishedViewController-->
+        <scene sceneID="rOV-uH-5YZ">
+            <objects>
+                <viewController title="FinishedViewController" id="Te6-eD-MUr" customClass="FinishedViewController" customModule="iQuiz" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="AKC-aZ-Fdc">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="783"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Performance" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="DPy-CQ-PK1">
+                                <rect key="frame" x="147" y="159" width="99" height="21"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Score" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="GDP-MD-eU6">
+                                <rect key="frame" x="174" y="381" width="45" height="21"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="GK1-vK-PAP">
+                                <rect key="frame" x="166.66666666666666" y="648" width="60" height="35"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="filled" title="Next"/>
+                                <connections>
+                                    <action selector="doneTapped:" destination="Te6-eD-MUr" eventType="touchUpInside" id="JNx-ov-48e"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="oZf-rh-Sai"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="GDP-MD-eU6" firstAttribute="centerY" secondItem="AKC-aZ-Fdc" secondAttribute="centerY" id="8Kh-uq-MB8"/>
+                            <constraint firstItem="DPy-CQ-PK1" firstAttribute="centerX" secondItem="AKC-aZ-Fdc" secondAttribute="centerX" id="BDd-xv-unf"/>
+                            <constraint firstItem="GK1-vK-PAP" firstAttribute="centerX" secondItem="AKC-aZ-Fdc" secondAttribute="centerX" id="HpB-93-Vqg"/>
+                            <constraint firstItem="oZf-rh-Sai" firstAttribute="bottom" secondItem="GK1-vK-PAP" secondAttribute="bottom" constant="100" id="Xzh-IG-E6n"/>
+                            <constraint firstItem="GDP-MD-eU6" firstAttribute="centerX" secondItem="AKC-aZ-Fdc" secondAttribute="centerX" id="cBU-3U-mev"/>
+                            <constraint firstItem="DPy-CQ-PK1" firstAttribute="top" secondItem="oZf-rh-Sai" secondAttribute="top" constant="100" id="kRf-rt-Gkj"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" id="8Kb-fz-ZJZ"/>
+                    <connections>
+                        <outlet property="performanceLabel" destination="DPy-CQ-PK1" id="zkK-aS-eeT"/>
+                        <outlet property="scoreLabel" destination="GDP-MD-eU6" id="TpT-9D-oOD"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="xch-ff-wHd" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="3721" y="-806"/>
+        </scene>
     </scenes>
+    <inferredMetricsTieBreakers>
+        <segue reference="vMn-ES-5Vh"/>
+    </inferredMetricsTieBreakers>
     <resources>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
