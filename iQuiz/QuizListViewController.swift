@@ -27,6 +27,12 @@ class QuizListViewController: UITableViewController {
         tableView.refreshControl?.endRefreshing()
     }
     
+    @IBAction func openSettings(_ sender: Any) {
+        if let url = URL(string: UIApplication.openSettingsURLString) {
+            UIApplication.shared.open(url)
+        }
+    }
+    
     func loadQuizzes() {
         
         let savedURL = UserDefaults.standard.string(forKey: "quizURL") ?? defaultURL
@@ -39,8 +45,26 @@ class QuizListViewController: UITableViewController {
                 self.tableView.reloadData()
                 
             case .failure:
-                self.showNetworkError()
+                print("Network failed — loading local data")
+                self.loadLocalQuizzes()
             }
+        }
+    }
+    
+    func loadLocalQuizzes() {
+        guard let url = Bundle.main.url(forResource: "quizzes", withExtension: "json") else {
+            print("Local quizzes.json not found")
+            return
+        }
+
+        do {
+            let data = try Data(contentsOf: url)
+            let decoded = try JSONDecoder().decode([Quiz].self, from: data)
+            self.quizzes = decoded
+            self.tableView.reloadData()
+            print("Loaded local quizzes")
+        } catch {
+            print("Local JSON decode error:", error)
         }
     }
 

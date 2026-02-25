@@ -8,15 +8,17 @@
 import Foundation
 
 class QuizService {
-    
     static let shared = QuizService()
     
     func fetchQuizzes(from urlString: String,
                       completion: @escaping (Result<[Quiz], Error>) -> Void) {
         
-        guard let url = URL(string: urlString) else { return }
+        guard let url = URL(string: urlString) else {
+            completion(.failure(NSError(domain: "", code: 0)))
+            return
+        }
         
-        let task = URLSession.shared.dataTask(with: url) { data, response, error in
+        URLSession.shared.dataTask(with: url) { data, response, error in
             
             if let error = error {
                 DispatchQueue.main.async {
@@ -25,7 +27,12 @@ class QuizService {
                 return
             }
             
-            guard let data = data else { return }
+            guard let data = data else {
+                DispatchQueue.main.async {
+                    completion(.failure(NSError(domain: "", code: 0)))
+                }
+                return
+            }
             
             do {
                 let quizzes = try JSONDecoder().decode([Quiz].self, from: data)
@@ -37,8 +44,6 @@ class QuizService {
                     completion(.failure(error))
                 }
             }
-        }
-        
-        task.resume()
+        }.resume()
     }
 }
